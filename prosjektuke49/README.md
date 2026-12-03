@@ -40,10 +40,28 @@ Så undersøkte jeg domenet mer nøye med powershell:
 <img width="512" height="103" alt="(get-addomain)" src="https://github.com/user-attachments/assets/ae78fa6b-5e91-4ce9-93e4-13bea0ede16b" />
 
 Nå som jeg ser at domenet er oppe og funker er det på tide å melde klient PC-en inn i domenet. Det gjorde jeg på klient PC-en ved å gå inn i innstillinger > system > om > domene eller arbeidsgruppe.
+
 <img width="236" height="290" alt="image" src="https://github.com/user-attachments/assets/07a4d950-d607-4fef-8778-394e54119aa5" />
 
 Så sjekket jeg at klient PC-en "Ludvig-pc" var en del av domenet ved å kjøre dette på serveren:
 <img width="779" height="281" alt="get-adcomputer" src="https://github.com/user-attachments/assets/79a33606-77fc-4e05-b904-fc1e544ccba8" />
+
+Bygg Katalogen
+Først lagde jeg en Organisational Unit med navnet "Prosjektuke49" som er "bedriften" jeg jobber med denne uken. I den lagde jeg under OU-er med navnene Brukere, Datamaskiner og Grupper. Under Brukere lagde jeg igjen to OU-er med navnene Administrasjon og Support som jeg tenker å ha brukerene som er i bedriften.
+I Datamaskiner plasserte jeg Ludvig-pc. Dersom jeg skulle koble flere maskiner til serveren ville jeg plassert de der. Under Grupper tenker jeg å ha de forskjellige gruppene som brukerne og grupper kan være medlem av så jeg følger AGDLP prinsippet. Det går ut på at du ikke gir rettigheter til vær bruker, men heller gir rettigheter til grupper som du kan melde brukere eller andre grupper inn i, så det er lettere å gi riktig rettigheter til vær bruker.
+
+Jeg lagde to brukere i Administrasjon og to i Support
+Jeg lagde to grupper i Grupper med navnene GG-Administrasjon og GG-support og meldte de riktige brukerene inn i vær.
+<img width="883" height="428" alt="riktig gruppe" src="https://github.com/user-attachments/assets/a280fbe7-9996-4dde-bc6e-48554ad17447" />
+Så kontrollerte jeg det i powershell
+
+<img width="990" height="336" alt="gg-support" src="https://github.com/user-attachments/assets/ad3bc007-2e6e-468d-964e-696d4fde7848" />
+
+Nå lagde jeg to nye grupper med navnene DL-Felles-Administrasjon-RW og DL-Felles-Support-RW og meldte riktig GG-gruppe inn i tilsvarende DL-gruppe.
+Så lagde jeg en delt mappe og ga tilgang til DL-Felles-Administrasjon-RW og sjekket først om en av Administrasjons brukerene har tilgang fra klient PC-en. Det hadde den. Så Sjekket jeg en Support bruker, den hadde ikke tilgang.
+
+Det er fordi DL-Felles-Administrasjon-RW har tilgang til mappen, GG-Administrasjon er medlem av den gruppen så får da også tilgang og brukeren jeg testet på (Martin Hav) er igjen medlem av GG-Administrasjon og får da rettigheter til mappen fra den.
+
 
 
 
