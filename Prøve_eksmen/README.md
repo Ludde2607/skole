@@ -64,6 +64,18 @@ Det finnes sikkert en bedre måte å ta flere samtidig, men det var ikke så man
 Det neste i oppgaven var å koble klient PC-en til SQL serveren og kunne starte å bruke den til å endre/fylle inn informasjon i databasen. Det første jeg gjorde var å laste ned SSMS 22 på kilient PC-en og mens det lastet ned satte jeg opp SQL serveren så det var murlig.
 Det første jeg gjorde var å gå inn i "SQL Server Configuration Manager" på serveren og slo på "TCP/IP" under "Protocols for SQLEXPRESS" og gikk inn på "egenskaper" og "IP Addresses" og satte "IPAll" TCP Port til 1433. Og deretter restartet SQL serveren.
 Så gikk jeg inn i brannmuren på server maskinen og lagde en "Inbound Rule" som åpner Port 1433.
+Så Testet jeg porten fra klient:
+
+<img width="490" height="140" alt="image" src="https://github.com/user-attachments/assets/d523c488-50ad-44ff-8513-da682aa318fe" />
+
+"TCPTestSucceeded: true" så alt skal være bra
+Så prøvde jeg å koble meg til med LUDVIGSERVER\SQLEXPRESS som navn men får error: 26
+
+<img width="441" height="115" alt="Skjermbilde 2026-12-11 114411" src="https://github.com/user-attachments/assets/6e7d867c-e429-47f8-92ee-5638463cc031" />
+
+Så lagde jeg en "New Login" med Login name "SWIX\martin.hav" og ga brukeren rettigheter for å sjekke om det var det jeg manglet. Jeg kom meg fortsatt ikke inn, og etter flere timer med feil søk følte jeg meg ferdig så jeg ga meg. Så kan jeg spørre om hjelp på mandag
+
+Syntes oppgaven var lang denne uken og det at det var en samtale midt i prosjektet gjorde at det var dårlig flyt i arbeidet. Neste gang tenker jeg å bruke mer tid på å lage et bedre ER-diagram. ER diagram er absolutt noe jeg kan bli bedre på, kanskje prøve å bruke noe annet en dbdiagram.io. 
 
 
 
